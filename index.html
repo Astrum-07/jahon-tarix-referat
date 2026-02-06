@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AQSH Davlati: 250 yillik Taraqqiyot Yo‘li - 2026</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --usa-blue: #0A3161;
+            --usa-red: #B22234;
+            --usa-white: #FFFFFF;
+            --text-color: #2d3436;
+            --bg-color: #f0f2f5;
+            --card-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        header {
+            height: 100vh;
+            background: linear-gradient(rgba(10, 49, 97, 0.8), rgba(178, 34, 52, 0.7)), 
+                        url('https://images.unsplash.com/photo-1469474094887-11830a50bc74?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
+
+        header h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(2rem, 8vw, 4.5rem);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+
+        .year-title {
+            font-size: clamp(4rem, 15vw, 10rem);
+            font-weight: 900;
+            margin: -20px 0;
+            color: var(--usa-white);
+            text-shadow: 5px 5px 20px rgba(0,0,0,0.4);
+            animation: glow 3s infinite alternate;
+        }
+
+        header p {
+            font-size: clamp(1rem, 3vw, 1.8rem);
+            max-width: 800px;
+            font-weight: 300;
+            margin-top: 20px;
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 1200px;
+            margin: -60px auto 40px;
+            padding: 0 20px;
+            position: relative;
+            z-index: 100;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+            border-bottom: 6px solid var(--usa-blue);
+        }
+
+        .stat-card i {
+            font-size: 2.5rem;
+            color: var(--usa-red);
+            margin-bottom: 15px;
+        }
+
+        .stat-card h4 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--usa-blue);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* Main Content Cards */
+        .section-card {
+            background: white;
+            border-radius: 25px;
+            padding: clamp(30px, 5vw, 60px);
+            margin-bottom: 60px;
+            box-shadow: var(--card-shadow);
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease-out;
+        }
+
+        .section-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            color: var(--usa-blue);
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+        }
+
+        h2::after {
+            content: "";
+            flex: 1;
+            height: 3px;
+            background: var(--usa-red);
+            margin-left: 20px;
+            border-radius: 2px;
+        }
+
+        h3 {
+            color: var(--usa-red);
+            margin: 25px 0 15px;
+            font-size: 1.5rem;
+        }
+
+        p {
+            margin-bottom: 20px;
+            text-align: justify;
+            font-size: 1.1rem;
+            color: #444;
+        }
+
+        /* Image Gallery & Layouts */
+        .grid-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .image-container {
+            width: 100%;
+            height: 350px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .image-container:hover img {
+            transform: scale(1.1);
+        }
+
+        .info-box {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid var(--usa-blue);
+            margin: 20px 0;
+        }
+
+        .info-box ul {
+            list-style: none;
+        }
+
+        .info-box ul li {
+            padding: 8px 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .info-box ul li i {
+            color: var(--usa-red);
+            margin-right: 15px;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--usa-blue);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .team-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+
+        .team-member {
+            background: rgba(255,255,255,0.1);
+            padding: 15px 35px;
+            border-radius: 50px;
+            border: 1px solid rgba(255,255,255,0.2);
+            font-weight: 500;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px rgba(255,255,255,0.5); }
+            to { text-shadow: 0 0 30px rgba(255,255,255,0.8), 0 0 50px var(--usa-red); }
+        }
+
+        @media (max-width: 768px) {
+            header { background-attachment: scroll; }
+            .stats-bar { margin-top: -40px; }
+            .section-card { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Amerika Qo‘shma Shtatlari</h1>
+
+        <p>Mustaqillikning 250 yilligi: Global liderlik, innovatsiya va tarixiy meros</p>
+    </header>
+
+    <!-- Stats Section -->
+    <div class="stats-bar">
+        <div class="stat-card">
+            <i class="fas fa-globe-americas"></i>
+            <h4>9.8 mln km²</h4>
+            <p>Hududi bo‘yicha dunyoda 3-o‘rinda</p>
+        </div>
+        <div class="stat-card">
+            <i class="fas fa-users"></i>
+            <h4>342 mln +</h4>
+            <p>Aholi soni (2026 tahlili)</p>
+        </div>
+        <div class="stat-card">
+            <i class="fas fa-dollar-sign"></i>
+            <h4>$29.5 trln</h4>
+            <p>Dunyoning eng yirik iqtisodiyoti</p>
+        </div>
+        <div class="stat-card">
+            <i class="fas fa-flag"></i>
+            <h4>50 ta</h4>
+            <p>Shtatlar va Federal okrug</p>
+        </div>
+    </div>
+
+    <div class="container">
+        
+        <!-- 1-Bo'lim: Kirish va Geografiya -->
+        <section class="card section-card">
+            <h2><i class="fas fa-map-marked-alt"></i> Geografik Kenglik va Tabiat</h2>
+            <p>Amerika Qo‘shma Shtatlari Shimoliy Amerika qit’asining markaziy qismini egallagan bo‘lib, sharqda Atlantika, g‘arbda Tinch okeani, shimolda Kanada va janubda Meksika bilan chegaradosh. Mamlakat o‘zining geografik xilma-xilligi bilan dunyoda ajralib turadi.</p>
+            
+            <div class="grid-layout">
+                <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1508333706533-1ab43ecb1606?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Grand Canyon">
+                </div>
+                <div>
+                    <h3>Tabiiy boyliklar</h3>
+                    <p>AQSH hududida dunyodagi eng yirik milliy bog'lar tizimi mavjud. Grand-Kanyon, Yelloustoun va Yosemit kabi bog'lar millionlab sayyohlarni jalb etadi. Mamlakat iqlimi Alyaskadagi arktik sovuqdan Floridadagi tropik issiqlikka qadar o'zgaradi.</p>
+                    <div class="info-box">
+                        <ul>
+                            <li><i class="fas fa-check"></i> <strong>Eng baland nuqta:</strong> Denali tog'i (6,190 m)</li>
+                            <li><i class="fas fa-check"></i> <strong>Eng uzun daryo:</strong> Missisipi-Missuri tizimi</li>
+                            <li><i class="fas fa-check"></i> <strong>Yirik ko'llar:</strong> Dunyo chuchuk suvi zahirasining 21%</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <p>2026-yilga kelib, AQSH "Yashil energetika"ga o'tish bo'yicha ulkan loyihalarni amalga oshirmoqda. Mamlakatning markaziy shtatlari (Great Plains) dunyo qishloq xo'jaligi mahsulotlarining asosiy qismini yetkazib beruvchi "non savati" hisoblanadi.</p>
+        </section>
+
+        <!-- 2-Bo'lim: Tarixiy 250 yillik -->
+        <section class="card section-card">
+            <h2><i class="fas fa-history"></i> Tarix: 1776 - 2026</h2>
+            <p>2026-yil 4-iyulda Amerika Qo‘shma Shtatlari o‘zining 250 yillik yubileyini nishonlaydi. Bu chorak ming yillik davr ichida 13 ta kichik koloniya dunyoning yagona superqudratli davlatiga aylandi.</p>
+            
+            <div class="grid-layout">
+                <div>
+                    <h3>Asosiy tarixiy burilishlar:</h3>
+                    <ul class="info-list">
+                        <p><strong>Mustaqillik urushi (1775-1783):</strong> Britaniya imperiyasidan ajralib chiqish va demokratik respublika tuzilishi.</p>
+                        <p><strong>Fuqarolar urushi (1861-1865):</strong> Shimol va Janub o'rtasidagi to'qnashuv, qulchilikning bekor qilinishi.</p>
+                        <p><strong>Sanoat inqilobi:</strong> Genri Ford, Edison va Rockefeller kabi shaxslar orqali AQSH dunyo iqtisodiy markaziga aylandi.</p>
+                        <p><strong>Kosmik era:</strong> 1969-yil Oyga inson qadam qo'yishi va 2020-yillardan boshlab Mars missiyalarining boshlanishi.</p>
+                    </ul>
+                </div>
+                <div class="image-container">
+                    <img src="data:image/jpeg;base64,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" alt="Statue of Liberty">
+                </div>
+            </div>
+        </section>
+
+        <!-- 3-Bo'lim: Iqtisodiyot va Texnologiya -->
+        <section class="card section-card">
+            <h2><i class="fas fa-microchip"></i> Iqtisodiyot, Ilm-fan va IT</h2>
+            <p>AQSH iqtisodiyoti 2026-yilda sun’iy intellekt (AI), kvant hisoblashlari va biotexnologiyalarga tayanmoqda. Mamlakat YaIM hajmi bo‘yicha dunyoda peshqadamlikni saqlab kelmoqda.</p>
+            
+            <div class="grid-layout">
+                <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="New York Finance">
+                </div>
+                <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Tech">
+                </div>
+            </div>
+
+            <div class="info-box">
+                <p><strong>Silikon vodiysi (Silicon Valley):</strong> Google, Apple, Microsoft, NVIDIA va Tesla kabi kompaniyalar global texnologik trendlarni belgilab beradi. 2026-yilga kelib AQSHning energetika mustaqilligi qayta tiklanuvchi manbalar hisobiga yanada mustahkamlandi.</p>
+                <p><strong>Moliya:</strong> Nyu-York moliya markazi (Wall Street) dunyo birja operatsiyalarining 40% dan ortig'ini nazorat qiladi. AQSH dollari hamon asosiy jahon valyutasi hisoblanadi.</p>
+            </div>
+        </section>
+
+        <!-- 4-Bo'lim: Siyosiy Tizim va Shaharlar -->
+        <section class="card section-card">
+            <h2><i class="fas fa-landmark"></i> Siyosat va Megapolislar</h2>
+            <p>AQSH federal boshqaruv tizimiga ega. Har bir shtat o‘z konstitutsiyasiga, qonunlariga va boshqaruv organlariga ega, biroq barchasi umummilliy AQSH Konstitutsiyasiga bo‘ysunadi.</p>
+            
+            <div class="grid-layout">
+                <div>
+                    <h3>Eng yirik shaharlar:</h3>
+                    <ul class="info-list">
+                        <li><strong>Nyu-York:</strong> "Dunyo poytaxti" — moliya, moda va media markazi.</li>
+                        <li><strong>Vashington:</strong> Siyosiy markaz, Oq uy va Kongress binosi joylashgan.</li>
+                        <li><strong>Los-Anjeles:</strong> Kino sanoati (Hollywood) va turizm markazi.</li>
+                        <li><strong>Chikago:</strong> Sanoat va logistika poytaxti.</li>
+                    </ul>
+                </div>
+                <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1485738422979-f5c462d49f74?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Washington DC">
+                </div>
+            </div>
+        </section>
+
+        <!-- Xulosa -->
+        <section class="card section-card">
+            <h2><i class="fas fa-check-double"></i> Xulosa</h2>
+            <p>Amerika Qo‘shma Shtatlari 2026-yilda o‘z tarixining yangi sahifasini ochmoqda. 250 yillik tajriba shuni ko‘rsatadiki, mamlakatning kuchi uning demokratik institutlarida, texnologik innovatsiyalarida va inson kapitaliga bo‘lgan e’tiboridadir. AQSH global xavfsizlik, iqtisodiy barqarorlik va kosmik tadqiqotlar sohasida dunyo uchun hamon yetakchi mayoq bo‘lib xizmat qilmoqda.</p>
+            <p><strong>Manbalar:</strong> CIA World Factbook 2026, Britannica, US Census Bureau Reports, National Geographic USA Data.</p>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <h3>Referatni tayyorlovchilar:</h3>
+        <div class="team-container">
+            <div class="team-member">1. Alem Xaknazarov</div>
+            <div class="team-member">2. Turg'unova Nazokat</div>
+            <div class="team-member">3. Yuldoshev Ergashxo'ja</div>
+        </div>
+        <div style="margin-top: 20px; opacity: 0.6; font-size: 0.9rem;">
+            Toshkent — 2026 | Barcha huquqlar himoyalangan.<br>
+            Taqdimot materiali 11-sinf "Jahon Tarixi" fani kitobidan foydalanib tayyorlandi.
+        </div>
+    </footer>
+
+    <script>
+        // Scroll animatsiyasi (Intersection Observer)
+        const cards = document.querySelectorAll('.section-card');
+        
+        const options = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, options);
+
+        cards.forEach(card => {
+            observer.observe(card);
+        });
+
+        // Hero parallas effekti (Oddiyroq variant)
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            const scroll = window.pageYOffset;
+            header.style.backgroundPositionY = (scroll * 0.5) + 'px';
+        });
+    </script>
+</body>
+</html>
